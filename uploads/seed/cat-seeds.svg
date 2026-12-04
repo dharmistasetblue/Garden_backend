@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E8F2E4"/>
+        <stop offset="100%" stop-color="#CFE3CA"/>
+      </linearGradient>
+    </defs>
+    <rect width="600" height="450" rx="24" fill="url(#bg)"/>
+    <circle cx="490" cy="90" r="70" fill="#4F8B52" opacity="0.12"/>
+    
+      <ellipse cx="300" cy="365" rx="72" ry="16" fill="#173F32" opacity="0.12"/>
+      <path d="M250 272 L350 272 L338 358 Q300 370 262 358 Z" fill="#E3D7C3"/>
+      <path d="M300 272 L300 150" stroke="#173F32" stroke-width="6" stroke-linecap="round"/>
+      <path d="M300 225 C255 215, 248 248, 296 245 Z" fill="#4F8B52"/>
+      <path d="M300 205 C345 195, 352 228, 304 225 Z" fill="#4F8B52"/>
+      <circle cx="300" cy="128" r="24" fill="#E45C73"/>
+      <circle cx="278" cy="142" r="22" fill="#EC7A8D"/>
+      <circle cx="322" cy="142" r="22" fill="#EC7A8D"/>
+      <circle cx="300" cy="156" r="22" fill="#D84660"/>
+      <circle cx="300" cy="140" r="14" fill="#F5C451"/>
+    
+    <text x="300" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#173F32">Seeds</text>
+    <text x="300" y="430" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#465C4B">Heirloom Varieties</text>
+  </svg>

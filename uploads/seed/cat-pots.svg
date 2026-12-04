@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E8F2E4"/>
+        <stop offset="100%" stop-color="#CFE3CA"/>
+      </linearGradient>
+    </defs>
+    <rect width="600" height="450" rx="24" fill="url(#bg)"/>
+    <circle cx="490" cy="90" r="70" fill="#4F8B52" opacity="0.12"/>
+    
+      <ellipse cx="300" cy="360" rx="90" ry="18" fill="#173F32" opacity="0.14"/>
+      <path d="M218 185 L382 185 L354 352 Q300 372 246 352 Z" fill="#C47A53"/>
+      <rect x="208" y="162" width="184" height="32" rx="10" fill="#D88E67"/>
+      <path d="M235 235 Q300 260 365 235" stroke="#F4EFE6" stroke-width="5" fill="none" opacity="0.7"/>
+      <path d="M242 275 Q300 300 358 275" stroke="#F4EFE6" stroke-width="4" fill="none" opacity="0.6"/>
+    
+    <text x="300" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#173F32">Gardening Pots</text>
+    <text x="300" y="430" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#465C4B">Artisan Ceramic & Clay</text>
+  </svg>

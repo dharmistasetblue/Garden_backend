@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E8F2E4"/>
+        <stop offset="100%" stop-color="#CFE3CA"/>
+      </linearGradient>
+    </defs>
+    <rect width="600" height="450" rx="24" fill="url(#bg)"/>
+    <circle cx="490" cy="90" r="70" fill="#4F8B52" opacity="0.12"/>
+    
+      <ellipse cx="300" cy="365" rx="75" ry="18" fill="#173F32" opacity="0.12"/>
+      <path d="M245 270 L355 270 L340 360 Q300 374 260 360 Z" fill="#C97B53"/>
+      <rect x="236" y="256" width="128" height="22" rx="8" fill="#D98C64"/>
+      <path d="M300 258 Q298 180 260 120" stroke="#173F32" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M300 258 Q305 160 348 110" stroke="#173F32" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M300 258 Q300 165 300 92" stroke="#173F32" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M260 120 C215 110, 200 165, 255 180 C275 160, 275 135, 260 120 Z" fill="#4F8B52"/>
+      <path d="M348 110 C395 102, 405 160, 350 175 C330 155, 330 130, 348 110 Z" fill="#173F32"/>
+      <path d="M300 92 C265 55, 335 45, 300 92 Z" fill="#4F8B52"/>
+      <path d="M300 88 C275 120, 285 160, 302 175 C322 155, 326 115, 300 88 Z" fill="#63A366"/>
+    
+    <text x="300" y="405" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#173F32">Monstera Deliciosa</text>
+    <text x="300" y="430" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#465C4B">Tropical Indoor Star</text>
+  </svg>
