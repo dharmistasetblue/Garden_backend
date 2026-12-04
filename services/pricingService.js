@@ -57,6 +57,8 @@ async function calculateOrderTotals({ items, couponCode, shippingState, isManual
       resolvedItems.push({
         product: product._id,
         area: rawItem.area ? String(rawItem.area).trim() : '',
+        bagSize: rawItem.bagSize ? String(rawItem.bagSize).trim() : (product.potSize || ''),
+        isLumpSum: Boolean(rawItem.isLumpSum),
         itemCategory: rawItem.itemCategory ? String(rawItem.itemCategory).trim() : 'Product',
         name: rawItem.name ? String(rawItem.name).trim() : product.name,
         sku: product.sku,
@@ -77,6 +79,8 @@ async function calculateOrderTotals({ items, couponCode, shippingState, isManual
       resolvedItems.push({
         product: undefined,
         area: rawItem.area ? String(rawItem.area).trim() : '',
+        bagSize: rawItem.bagSize ? String(rawItem.bagSize).trim() : '',
+        isLumpSum: Boolean(rawItem.isLumpSum),
         itemCategory: rawItem.itemCategory ? String(rawItem.itemCategory).trim() : 'Service',
         name: String(rawItem.name).trim(),
         sku: rawItem.sku ? String(rawItem.sku).trim() : 'CUSTOM',

@@ -4,6 +4,8 @@ const invoiceItemSchema = new mongoose.Schema(
   {
     product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product' },
     area: { type: String, trim: true, default: '' },
+    bagSize: { type: String, trim: true, default: '' },
+    isLumpSum: { type: Boolean, default: false },
     itemCategory: { type: String, trim: true, default: 'Item' },
     name: { type: String, required: true },
     sku: { type: String, default: '' },

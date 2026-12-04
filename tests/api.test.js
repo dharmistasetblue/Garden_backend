@@ -288,10 +288,10 @@ describe('Two Leaves Backend API Integration Tests', () => {
         includeGst: false,
         customerDetails: { name: 'Veer Vision', phone: '8155810013', address: 'L.P. Savani Road, Adajan' },
         items: [
-          { area: 'Balcony', itemCategory: 'Pot', name: 'Ceramic Pots', unitPrice: 300, quantity: 6 },
-          { area: 'Living Room', itemCategory: 'Plant', name: 'Indoor Plants', unitPrice: 500, quantity: 4 },
-          { area: 'General', itemCategory: 'Labour / Majuri', name: 'Gardener Majuri', unitPrice: 1500, quantity: 1 },
-          { area: 'General', itemCategory: 'Extra Expense', name: 'Soil & Tempo Transport', unitPrice: 700, quantity: 1 },
+          { area: 'Balcony', bagSize: '10x10', itemCategory: 'Pot', name: 'Ceramic Pots', unitPrice: 300, quantity: 6 },
+          { area: 'Living Room', bagSize: '15x18', itemCategory: 'Plant', name: 'Areca Palm', unitPrice: 500, quantity: 4 },
+          { area: 'General', bagSize: '-', isLumpSum: true, itemCategory: 'Labour / Majuri', name: 'Labor Charges (Majuri)', unitPrice: 1500, quantity: 1 },
+          { area: 'General', bagSize: '-', isLumpSum: true, itemCategory: 'Fertilizer', name: 'Fertilizer & Transport', unitPrice: 700, quantity: 1 },
         ],
         shippingChargeOverride: 0,
       });
@@ -301,6 +301,8 @@ describe('Two Leaves Backend API Integration Tests', () => {
     assert.ok(estRes.body.invoice.invoiceNumber.startsWith('EST-'));
     assert.equal(estRes.body.invoice.grandTotal, 6000);
     assert.equal(estRes.body.invoice.amountInWords, 'Six Thousand only');
+    assert.equal(estRes.body.invoice.items[1].bagSize, '15x18');
+    assert.equal(estRes.body.invoice.items[2].isLumpSum, true);
 
     // Estimate PDF renders cleanly
     const pdfRes = await request(app)
