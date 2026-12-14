@@ -5,8 +5,14 @@ const multer = require('multer');
 const { cloudinary, isCloudinaryConfigured, configureCloudinary } = require('../config/cloudinary');
 
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(UPLOAD_DIR)) {
-  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const TMP_UPLOAD_DIR = '/tmp/two-leaves-uploads';
+
+try {
+  if (!fs.existsSync(UPLOAD_DIR)) {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  }
+} catch {
+  // Read-only filesystem in serverless environments
 }
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -67,14 +73,22 @@ async function persistUploadedFile(file, folder = 'general') {
     return result.secure_url;
   }
 
-  const targetDir = path.join(UPLOAD_DIR, folder);
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
-  }
   const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${extFromMime(file.mimetype, file.originalname)}`;
-  const fullPath = path.join(targetDir, filename);
-  await fs.promises.writeFile(fullPath, file.buffer);
-  return `/uploads/${folder}/${filename}`;
+  const primaryDir = path.join(UPLOAD_DIR, folder);
+  try {
+    if (!fs.existsSync(primaryDir)) {
+      fs.mkdirSync(primaryDir, { recursive: true });
+    }
+    await fs.promises.writeFile(path.join(primaryDir, filename), file.buffer);
+    return `/uploads/${folder}/${filename}`;
+  } catch {
+    const fallbackDir = path.join(TMP_UPLOAD_DIR, folder);
+    if (!fs.existsSync(fallbackDir)) {
+      fs.mkdirSync(fallbackDir, { recursive: true });
+    }
+    await fs.promises.writeFile(path.join(fallbackDir, filename), file.buffer);
+    return `/uploads/${folder}/${filename}`;
+  }
 }
 
-module.exports = { upload, persistUploadedFile, UPLOAD_DIR };
+module.exports = { upload, persistUploadedFile, UPLOAD_DIR, TMP_UPLOAD_DIR };

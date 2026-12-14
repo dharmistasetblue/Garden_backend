@@ -52,17 +52,20 @@ exports.updateAdminSettings = asyncHandler(async (req, res) => {
   res.json({ success: true, settings });
 });
 
-// Admin: Upload / Delete Logo (main | mobile | footer | invoice)
+// Admin: Upload / Delete Logo (main | mobile | footer | invoice | all)
 exports.updateLogo = asyncHandler(async (req, res) => {
   const target = req.body.target || 'main';
-  if (!['main', 'mobile', 'footer', 'invoice'].includes(target)) {
-    throw new AppError('Invalid logo target. Use main, mobile, footer, or invoice.', 400);
+  if (!['main', 'mobile', 'footer', 'invoice', 'all'].includes(target)) {
+    throw new AppError('Invalid logo target. Use main, mobile, footer, invoice, or all.', 400);
   }
 
   const settings = await getOrCreateSettings();
 
   if (req.body.action === 'delete') {
-    if (target === 'invoice') {
+    if (target === 'all') {
+      settings.logos = { main: '', mobile: '', footer: '', favicon: '' };
+      settings.invoiceSettings.logoUrl = '';
+    } else if (target === 'invoice') {
       settings.invoiceSettings.logoUrl = '';
     } else {
       settings.logos[target] = '';
@@ -76,7 +79,10 @@ exports.updateLogo = asyncHandler(async (req, res) => {
   }
 
   const url = req.file ? await persistUploadedFile(req.file, 'branding') : req.body.url;
-  if (target === 'invoice') {
+  if (target === 'all') {
+    settings.logos = { main: url, mobile: url, footer: url, favicon: url };
+    settings.invoiceSettings.logoUrl = url;
+  } else if (target === 'invoice') {
     settings.invoiceSettings.logoUrl = url;
   } else {
     settings.logos[target] = url;

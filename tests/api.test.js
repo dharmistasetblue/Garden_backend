@@ -139,6 +139,24 @@ describe('Two Leaves Backend API Integration Tests', () => {
     assert.equal(pubRes.status, 200);
     assert.equal(pubRes.body.settings.businessInfo.tagline, 'Dynamic Nursery Experience');
 
+    // Update logo everywhere from admin
+    const logoAllRes = await request(app)
+      .post('/api/v1/admin/settings/logo')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ target: 'all', url: '/uploads/seed/logo.png' });
+    assert.equal(logoAllRes.status, 200);
+    assert.equal(logoAllRes.body.settings.logos.main, '/uploads/seed/logo.png');
+    assert.equal(logoAllRes.body.settings.logos.favicon, '/uploads/seed/logo.png');
+    assert.equal(logoAllRes.body.settings.invoiceSettings.logoUrl, '/uploads/seed/logo.png');
+
+    // Set dedicated crisp favicon
+    const favRes = await request(app)
+      .post('/api/v1/admin/settings/favicon')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ url: '/uploads/seed/favicon.png' });
+    assert.equal(favRes.status, 200);
+    assert.equal(favRes.body.settings.logos.favicon, '/uploads/seed/favicon.png');
+
     // Restore default tagline
     await request(app)
       .put('/api/v1/admin/settings')

@@ -10,3 +10,6 @@ uploads/*
 !uploads/.gitkeep
 *.log
 .DS_Store
+
+.vercel
+.env*

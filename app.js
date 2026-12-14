@@ -7,7 +7,7 @@ const morgan = require('morgan');
 
 const apiRoutes = require('./routes/api');
 const { sanitizeRequest } = require('./middleware/security');
-const { UPLOAD_DIR } = require('./middleware/upload');
+const { UPLOAD_DIR, TMP_UPLOAD_DIR } = require('./middleware/upload');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 function createApp() {
@@ -65,8 +65,17 @@ function createApp() {
 
   app.use(sanitizeRequest);
 
-  // Serve uploaded & seed images
+  // Serve uploaded & seed images (and /tmp uploads fallback if serverless)
   app.use('/uploads', express.static(UPLOAD_DIR));
+  app.use('/uploads', express.static(TMP_UPLOAD_DIR));
+
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'Two Leaves Gardening & Nursery API',
+      health: '/api/v1/health',
+    });
+  });
 
   app.use('/api/v1', apiRoutes);
 

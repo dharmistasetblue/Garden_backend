@@ -529,20 +529,21 @@ async function runSeed() {
     settings = await WebsiteSettings.create({
       singletonKey: 'default',
       logos: {
-        main: '/uploads/seed/logo.jpg',
-        mobile: '/uploads/seed/logo.jpg',
-        footer: '/uploads/seed/logo.jpg',
-        favicon: '/uploads/seed/logo.jpg',
+        main: '/uploads/seed/logo.png',
+        mobile: '/uploads/seed/logo.png',
+        footer: '/uploads/seed/logo.png',
+        favicon: '/uploads/seed/favicon.png',
       },
       homepageSections: sections,
     });
-  } else if (settings.logos?.main?.endsWith('.svg')) {
+  } else if (settings.logos?.main?.endsWith('.svg') || settings.logos?.main === '/uploads/seed/logo.jpg') {
     settings.logos = {
-      main: '/uploads/seed/logo.jpg',
-      mobile: '/uploads/seed/logo.jpg',
-      footer: '/uploads/seed/logo.jpg',
-      favicon: '/uploads/seed/logo.jpg',
+      main: '/uploads/seed/logo.png',
+      mobile: '/uploads/seed/logo.png',
+      footer: '/uploads/seed/logo.png',
+      favicon: '/uploads/seed/favicon.png',
     };
+    settings.invoiceSettings.logoUrl = '/uploads/seed/logo.png';
     settings.homepageSections = (settings.homepageSections || []).map((sec) =>
       sec.key === 'about' ? { ...sec.toObject?.() || sec, image: '/uploads/seed/about-garden.jpg' } : sec
     );
